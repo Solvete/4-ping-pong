@@ -23,27 +23,58 @@ body {
     gap: 20px;
 }
 
-/* --- HEADER --- */
-.header {
+/* --- HEADER & BRANDING --- */
+.header,
+.app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding-bottom: 12px;
     border-bottom: 1px solid #e5e7eb;
 }
 
-.header h1 {
-    font-size: 20px;
-    font-weight: 800;
+.header-brand,
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
 }
 
-.header p {
+.brand-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.header h1,
+.app-header h1,
+.brand-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #000000;
+    margin: 0;
+}
+
+.header p,
+.app-header p,
+.brand-subtitle {
     font-size: 12px;
     color: #6b7280;
+    margin: 0;
 }
 
 .status-badge {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
     border: 1px solid #d1d5db;
@@ -51,6 +82,10 @@ body {
     padding: 4px 10px;
     font-size: 12px;
     font-weight: 600;
+    background-color: #ffffff;
+    color: #111827;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .dot {
@@ -58,9 +93,10 @@ body {
     height: 8px;
     background-color: #10b981;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
-/* --- CARD LOGIN --- */
+/* --- CARD LOGIN / REGIS / FORGOT --- */
 .card {
     background-color: #ffffff;
     border: 1px solid #e5e7eb;
@@ -161,7 +197,7 @@ body {
     border: none;
 }
 
-/* --- UTILITY CLASS UNTUK SPAN/HIDE PAGE --- */
+/* --- UTILITY CLASS UNTUK HIDE ELEMEN --- */
 .hidden {
     display: none !important;
 }
@@ -283,6 +319,15 @@ body {
     font-weight: 800;
     font-size: 15px;
     cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Status khusus tombol darurat saat aktif */
+.btn-danger.emergency-active {
+    background-color: #991b1b !important;
+    color: #ffffff !important;
+    border: 2px dashed #fca5a5 !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
 }
 
 /* --- STYLING DROPDOWN SELECT --- */
@@ -301,13 +346,9 @@ body {
     font-size: 15px;
     color: #000000;
     cursor: pointer;
-    
-   
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-
-  
     background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22293%22%20height%3D%22293%22%3E%3Cpath%20d%3D%22M236%20129l-89%2089c-5%205-12%205-17%200l-89-89c-7-7-2-19%208-19h178c10%200%2015%2012%209%2019z%22%20fill%3D%22%23000000%22%2F%3E%3C%2Fsvg%3E");
     background-repeat: no-repeat;
     background-position: right 16px center;
@@ -319,7 +360,7 @@ body {
     border-color: #000000;
 }
 
-/* --- STYLING PERSIS FIGMA HISTORI --- */
+/* --- STYLING HISTORI --- */
 #history-page {
     display: flex;
     flex-direction: column;
@@ -329,7 +370,8 @@ body {
 .history-nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 12px;
     padding-bottom: 12px;
     border-bottom: 1px solid #e5e7eb;
 }
@@ -355,7 +397,6 @@ body {
     align-items: center;
 }
 
-/* STATS GRID ATAS */
 .stats-grid {
     display: flex;
     gap: 8px;
@@ -398,7 +439,6 @@ body {
     margin-top: 4px;
 }
 
-/* CARDS LIST */
 .history-list {
     display: flex;
     flex-direction: column;
@@ -416,7 +456,7 @@ body {
 }
 
 .alert-card {
-    border: 2px solid #ef4444 !important; /* Border merah khusus darurat */
+    border: 2px solid #ef4444 !important;
 }
 
 .card-top {
@@ -479,10 +519,9 @@ body {
     color: #000000;
 }
 
-button:disabled {
-    opacity: 0.3 !important;
+button:disabled, select:disabled {
+    opacity: 0.35 !important;
     cursor: not-allowed !important;
-    pointer-events: none !important;
 }
 
 /* --- LOADING OVERLAY --- */
@@ -508,7 +547,6 @@ button:disabled {
     color: #111827;
 }
 
-/* Spinner Animation */
 .spinner {
     width: 40px;
     height: 40px;
@@ -554,6 +592,151 @@ button:disabled {
     border: 1px solid #28a745 !important;
 }
 
-.card-qos-duration {
-    border: 1px solid #007bff !important;
+/* --- TAMPILAN TROUBLESHOOTING LINK ("Ada masalah? Klik disini") --- */
+.help-link-container {
+    text-align: center;
+    font-size: 14px;
+    margin: 4px 0 10px 0;
+    color: #4b5563;
+}
+
+.help-trigger {
+    color: #2563eb !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    cursor: pointer;
+}
+
+.help-trigger:hover {
+    color: #1d4ed8 !important;
+}
+
+/* --- OVERLAY HLK (GLASSY IDLE MESIN - NON-BLOCKING) --- */
+.hlk-glass-overlay.hlk-nonblocking {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 9998;
+    padding: 0 16px;
+    pointer-events: none;
+}
+
+.hlk-glass-overlay.hlk-nonblocking .hlk-modal {
+    pointer-events: auto;
+    padding: 18px 20px;
+    border-radius: 16px;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #d1d5db;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.hlk-glass-overlay.hlk-nonblocking .spinner-buffer {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+}
+
+.hlk-glass-overlay.hlk-nonblocking .hlk-modal h3 {
+    font-size: 15px;
+}
+
+.hlk-glass-overlay.hlk-nonblocking .hlk-modal p {
+    font-size: 12px;
+}
+
+.hlk-glass-overlay.hlk-nonblocking .hlk-countdown {
+    margin-top: 2px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.hlk-glass-overlay.hlk-nonblocking .hlk-countdown span {
+    font-size: 15px;
+}
+
+/* --- POPUP MODAL TROUBLESHOOTING --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.modal-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 10px;
+}
+
+.modal-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.help-subtitle {
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.help-steps {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #1f2937;
+    line-height: 1.4;
+}
+
+.admin-contact-box {
+    margin-top: 14px;
+    background-color: #f3f4f6;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1f2937;
 }
